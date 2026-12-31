@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060918"><title>Happy New Year 2027 ✦</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff3e4;background:#060918;display:flex;height:100vh;height:100dvh;overflow:hidden}
+main{position:relative;flex:1;background:radial-gradient(ellipse at 50% 43%,#342045,#10132c 49%,#050816 90%);cursor:pointer;touch-action:manipulation;text-align:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+h1,p,small,button,strong{position:absolute;left:0;width:100%;margin:0;font-weight:400}
+small,button{font:11px monospace;letter-spacing:.22em;color:#ecc4c6}small{top:10%}h1{bottom:72%;font:italic clamp(26px,min(8vw,7vh),72px) Georgia,serif}
+strong{top:43%;transform:translateY(-50%);font:bold 18vmin Georgia}p{top:63%;font:clamp(15px,min(4.7vw,3vh),29px)/1.55 Georgia,serif}
+button{bottom:5%;background:none;border:0;cursor:pointer;padding:12px 0;color:#d4bbdf}
+aside{order:-1;width:28%;background:#080c17;border-right:1px solid #25283b;padding:24px 16px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+pre{margin:0;font:clamp(11px,1vw,16px)/1.8 monospace;color:#99cdf9;white-space:pre-wrap}i{color:#efb5cd;font-style:normal}b{color:#9ed7be;font-weight:400}pre:after{content:'▍';color:#ffca95}
+@media(max-width:800px),(orientation:portrait){body{flex-direction:column}aside{order:1;width:100%;height:18%;padding:8px 6vw max(10px,env(safe-area-inset-bottom));border-top:1px solid #31283c}pre{font-size:12px;line-height:1.5}small{top:12%}}
+@media(max-height:480px){aside,small{display:none}button{bottom:0;padding:4px}p{font-size:4vh}}
+</style>
+<main><canvas aria-hidden="true"></canvas><small>✦　01 · 01 · 2027　✦</small><h1>Happy New Year</h1><strong>2027</strong><p>Hope this year brings you<br>good surprises, big laughs, and<br>lots of little reasons to smile.</p><button>↻　TAP TO REPLAY</button></main>
+<aside aria-hidden="true"><pre></pre></aside>
+<script>
+const $=q=>document.querySelector(q),c=$('canvas'),g=c.getContext('2d'),m=$('main'),pre=$('pre'),rand=Math.random,pi=Math.PI*2,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lines=['// midnight.js','const year = 2027;','const sky = new NightSky();','sky.scatter(stars);','stars.gather(year);','sky.lightUp();','','const wishes = [','  "good surprises",','  "big laughs",','  "little reasons to smile" ','];','','for (const wish of wishes) {','  sky.send(wish);','}','','// Happy New Year ✦'];
+let w,h,start,id,points,stars,last,unit;
+function play(){
+cancelAnimationFrame(id);w=m.clientWidth;h=m.clientHeight;let d=Math.min(devicePixelRatio||1,2);
+c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);
+const mask=document.createElement('canvas');mask.width=720;mask.height=260;let ctx=mask.getContext('2d');ctx.font='bold 285px Georgia,serif';ctx.textAlign='center';ctx.fillText('2027',360,225);
+let pixels=ctx.getImageData(0,0,720,260).data;unit=Math.min(w/700,h/1000);points=[];
+for(let y=0;y<260;y+=3)for(let x=0;x<720;x+=3)if(pixels[4*(y*720+x)+3]>120)points.push([(x-360)*unit,(y-130)*unit,rand()*pi,rand()*w*.77,rand(),rand()]);
+stars=Array.from({length:170},()=>[rand()*w,rand()*h,rand()*pi]);
+start=performance.now();last=-1;draw(start);if(points.length)$('strong').style.opacity=0
+}
+function draw(now){
+let t=reduce?9:(now-start)/1000,X=w/2,Y=h*.43;
+g.clearRect(0,0,w,h);
+g.fillStyle='#ffdfca';
+for(let [x,y,k] of stars){g.globalAlpha=.38+.3*Math.sin(t*2+k);g.fillRect(x,y,k*.31,k*.31)}
+for(let [x,y,k,r,a,b] of points){
+let u=Math.pow(1-Math.min(1,Math.max(0,(t-a*.8)/2.5)),2),angle=k+u*3;
+g.fillStyle=b<.18?'#fff9ee':y<0?'#ffd79e':'#ff9ecb';g.globalAlpha=.82+.17*Math.sin(k+t*3);
+let size=unit*(2.1+b*2.2);
+g.fillRect(X+x*(1-u)+Math.cos(angle)*r*u,Y+y*(1-u)+Math.sin(angle)*r*u,size,size)
+}
+for(let j=0;j<6;j++){
+let z=(t-2.35-j*.44)%5;if(z<0||z>1.6)continue;
+g.globalAlpha=(1-z/1.6)*.86;g.strokeStyle=['#ffc67f','#fda9db','#a7ccff'][j%3];g.lineWidth=1.4;g.beginPath();
+for(let i=0;i<54;i++){let a=i*pi/54,R=unit*(90+i%4*21)*(1-Math.exp(-2*z)),x=w*[.12,.85,.71,.22,.91,.06][j],y=h*[.21,.55,.09,.58,.24,.41][j]+z*z*22;g.moveTo(x+Math.cos(a)*R*.9,y+Math.sin(a)*R*.9);g.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}g.stroke()
+}
+g.globalAlpha=1;
+$('p').style.opacity=Math.max(0,Math.min(1,t-2.4));
+let n=Math.floor(t*38),code=lines.join('\n');if(n!==last){last=n;pre.innerHTML=code.slice(0,n).split('\n').map(l=>l.includes('"')?'<b>'+l+'</b>':l.startsWith('//')?'<i>'+l+'</i>':l).join('\n')}
+if(t<10)id=requestAnimationFrame(draw)
+}
+m.onclick=play;let timer;onresize=()=>{clearTimeout(timer);timer=setTimeout(play,180)};play()
+</script></html>
