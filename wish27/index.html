@@ -36,7 +36,7 @@ section p:not(.promise){font-size:clamp(16px,2.35svh,22px);text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){section:not([hidden]) h2,section:not([hidden]) strong,section:not([hidden]) p{animation:lift .9s both}section:not([hidden]) strong{animation-delay:.3s}section:not([hidden]) p:not(.promise){animation-delay:2.2s}section:not([hidden]) .promise{animation-delay:3.6s}@keyframes lift{from{transform:translateY(12px);opacity:0}}}
 @media(max-height:650px){main,section{padding-block:12px}article{padding:16px;min-height:148px}figure{height:34svh}#again{padding:4px}}
 </style>
-<canvas id="stars"></canvas>
+<main id="closed" hidden><small>✦　2027　✦</small><h1>Happy New Year!</h1><p id="notice" style="margin:0">This little note has expired.</p></main><noscript>Please enable JavaScript to open this card.</noscript><template id="card"><canvas id="stars"></canvas>
 <main class="wave"><small id="label">31 DECEMBER　✦　2026</small><div id="steps" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg viewBox="0 0 360 350" aria-hidden="true">
 <defs><linearGradient id="hood" x2="0" y2="1"><stop stop-color="#8ce1ce"/><stop offset="1" stop-color="#379698"/></linearGradient><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffcd9e"/><stop offset="1" stop-color="#e99668"/></linearGradient></defs>
@@ -73,7 +73,34 @@ section p:not(.promise){font-size:clamp(16px,2.35svh,22px);text-wrap:balance}
 <nav><button id="next">Aage →</button><button id="yes" hidden>Yes</button><button id="no" hidden>No</button></nav><p class="promise" hidden>Aur haan, mujhe apna promise yaad hai. Bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p>
 <noscript>Happy New Year 2027! ✨ Please open in Safari to play.</noscript></main>
 <section hidden><h2>Happy New Year</h2><strong>2027</strong><figure><img alt="New Year portrait" src="portrait.webp"></figure><p>I hope 2027 gives you plenty of days<br>that make you say, “Aaj maza aa gaya!”</p><p class="promise">Aur haan, mujhe apna promise yaad hai. Bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p><button id="again">↻　Replay fireworks</button></section><canvas id="fx"></canvas>
-<script>
+</template><script>
+function admit(storage){
+ const key='wish27.opens.v1';
+ const count=Number(storage.getItem(key)||0);
+ if(!Number.isInteger(count)||count<0||count>=4)return false;
+ storage.setItem(key,String(count+1));
+ return true;
+}
+function openNote(){
+ let allowed=false;
+ const closed=document.querySelector('#closed');
+ try{allowed=admit(localStorage)}
+ catch(e){closed.hidden=false;document.querySelector('#notice').textContent='Please allow site storage and reload this page.';return}
+ if(!allowed){closed.hidden=false;return}
+ document.querySelector('#closed').remove();
+ const source=document.querySelector('#card');
+ source.replaceWith(source.content);
+ playStory();
+}
+function begin(){
+ if(navigator.locks?.request) navigator.locks.request('wish27-open',openNote);
+ else openNote();
+}
+if(document.prerendering)document.addEventListener('prerenderingchange',begin,{once:true});
+else begin();
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+function playStory(){
+
 const $=s=>document.querySelector(s),stage=$('main'),end=$('section'),pic=$('img'),next=$('#next'),yes=$('#yes'),no=$('#no'),fx=$('#fx'),stars=$('#stars'),rand=Math.random,tau=2*Math.PI,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const story=[
 ['two','Ek confession…','Tumhari nazron mein apni image kharab karne ke liye maine kaafi mehnat ki hai. Kitni baar? Do… teen?'],
@@ -126,4 +153,5 @@ render(start)
 }
 $('#again').onclick=celebrate;
 addEventListener('resize',()=>{night();cancelAnimationFrame(frame);size(fx);pic.style.opacity=1});
+}
 </script></html>
