@@ -14,13 +14,35 @@ h1,h2,p{margin:0}h1,h2{font:italic 600 clamp(26px,4vh,36px)/1.15 Georgia,serif}p
 @keyframes enter{from{transform:translateX(-380px)}}@keyframes walk{to{transform:rotate(14deg)}}@keyframes nod{50%{transform:translateY(4px) rotate(-3deg)}}@keyframes blink{46%,51%{transform:scaleY(1)}49%{transform:scaleY(.05)}}@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(17deg)}}@keyframes jump{50%{transform:translateY(-40px)}}@keyframes offer{from{transform:rotate(75deg) scale(.2)}}
 section{gap:1.6vh}section h2{font-size:min(9vw,5vh);font-weight:400}strong{font:normal min(19vw,10vh)/.95 Georgia;color:#ffd58d}figure{position:relative;margin:0;height:min(49vh,102vw);aspect-ratio:.69}img{width:100%;height:100%;object-fit:cover;object-position:55% center;border-radius:48% 48% 18px 18px;box-shadow:0 0 0 3px #ffd995,0 0 0 9px #ffdc9822,0 0 50px #f5997544}#fx{z-index:3}section p{margin:0;font-family:Georgia;font-size:clamp(16px,2.5vh,21px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.promise{max-width:39ch;color:#eee5ff;font:14px/1.45 system-ui;margin:0 auto;padding:0 5px}section{gap:1.1vh}figure{height:min(43vh,96vw)}#again{padding:8px 20px}.bye svg{height:34svh}.bye nav{display:none}</style>
+.promise{max-width:39ch;color:#eee5ff;font:14px/1.45 system-ui;margin:0 auto;padding:0 5px}section{gap:1.1vh}figure{height:min(43vh,96vw)}#again{padding:8px 20px}.bye svg{height:34svh}.bye nav{display:none}body{background:radial-gradient(ellipse at 50% 52%,#594060,#212144 47%,#070d22 95%);min-height:100svh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#214868,transparent 70%);opacity:0;transition:opacity 1.4s}body.calm:before{opacity:1}
+main{gap:clamp(10px,1.8svh,20px)}svg{height:clamp(190px,38svh,410px)}
+article{background:linear-gradient(135deg,#fffaf0,#ffeccf);border:1px solid #ffe7bd;box-shadow:0 14px 45px #05081855,inset 0 0 0 6px #fff9e987;min-height:clamp(170px,24svh,220px);padding:24px 21px}
+article:before{background:#fff5e2}h1{font-size:clamp(25px,3.9svh,34px);color:#422a43}#line{line-height:1.5;text-wrap:pretty;font-weight:450}
+#steps{width:min(76vw,320px);display:flex;gap:6px}#steps i{height:3px;border-radius:3px;flex:1;background:#ffffff30;transition:background .45s}#steps .lit{background:#ffdb96;box-shadow:0 0 8px #ffce7c55}
+.bye #steps,.jump #steps{display:none}
+button{transition:transform .2s,box-shadow .3s}nav button{box-shadow:0 5px 22px #100d2755}#next{min-width:150px}button:focus-visible{outline:3px solid white;outline-offset:4px}
+#count{display:none;transform-origin:300px 65px}.two #count,.five #count{display:block;animation:pop .55s both}
+@keyframes pop{0%{transform:scale(0) rotate(-18deg)}65%{transform:scale(1.15)}}
+.two #eyes,.five #eyes{transform:translate(4px,-3px)}.five #head{animation:tilt .65s both}.five #hand{transform-origin:252px 194px;animation:wave .5s alternate 2}
+@keyframes tilt{50%{transform:rotate(-9deg)}100%{transform:rotate(-5deg)}}
+#moon{animation:float 6s ease-in-out infinite alternate} @keyframes float{to{transform:translateY(8px)}}
+#meteor{animation:shoot 5s ease-out infinite}@keyframes shoot{0%{opacity:0;transform:translate(65px,-26px)}8%{opacity:1}25%,100%{opacity:0;transform:translate(-170px,66px)}}
+.promise{max-width:42ch;line-height:1.55;font-size:clamp(13px,1.85svh,16px);color:#f4dfca;text-wrap:balance}
+.promise:before{content:'✦';display:block;color:#edbd73;margin-bottom:4px}
+section{gap:clamp(7px,1.2svh,16px)}section h2{font-size:min(9vw,5svh)}section strong{font-size:min(17vw,9svh);background:linear-gradient(#fff5ce,#ffbc58);background-clip:text;-webkit-background-clip:text;color:transparent}
+figure{height:min(40svh,96vw);margin:6px 0 10px}figure:after{content:'';position:absolute;inset:-8px;border:1px solid #ffdf9880;border-radius:48% 48% 23px 23px}
+section p:not(.promise){font-size:clamp(16px,2.35svh,22px);text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){section:not([hidden]) h2,section:not([hidden]) strong,section:not([hidden]) p{animation:lift .9s both}section:not([hidden]) strong{animation-delay:.3s}section:not([hidden]) p:not(.promise){animation-delay:2.2s}section:not([hidden]) .promise{animation-delay:3.6s}@keyframes lift{from{transform:translateY(12px);opacity:0}}}
+@media(max-height:650px){main,section{padding-block:12px}article{padding:16px;min-height:148px}figure{height:34svh}#again{padding:4px}}
+</style>
 <canvas id="stars"></canvas>
-<main class="wave"><small id="label">31 DECEMBER　✦　2026</small>
+<main class="wave"><small id="label">31 DECEMBER　✦　2026</small><div id="steps" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg viewBox="0 0 360 350" aria-hidden="true">
 <defs><linearGradient id="hood" x2="0" y2="1"><stop stop-color="#8ce1ce"/><stop offset="1" stop-color="#379698"/></linearGradient><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffcd9e"/><stop offset="1" stop-color="#e99668"/></linearGradient></defs>
 <circle cx="180" cy="172" r="152" fill="#a7aeff" opacity=".09"/><circle cx="180" cy="172" r="151" fill="none" stroke="#ffe1aa" stroke-dasharray="2 12" opacity=".64"/>
-<path fill="#ffe4a5" d="M56 49l4 15 14 4-14 4-4 15-4-15-14-4 14-4zm243 10 3 11 11 3-11 3-3 12-3-12-11-3 11-3zM51 207l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/>
+<g id="moon" fill="#ffe6b5"><path d="M69 29A28 28 0 1 0 93 73Q56 78 69 29"/><circle cx="60" cy="55" r="42" opacity=".06"/></g><path fill="#ffe5a7" d="M313 32l3 11 11 3-11 3-3 12-3-12-11-3 11-3zM51 207l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/><path id="meteor" fill="#fff6d3" d="M290 42l60-23-57 26z"/>
+<g id="count"><rect x="264" y="52" width="80" height="44" rx="22" fill="#fff2d1"/><text id="number" x="304" y="81" font-size="21" font-weight="bold" fill="#3d2c4d" text-anchor="middle">2–3?</text></g>
 <ellipse cx="180" cy="335" rx="99" ry="11" fill="#090f29" opacity=".65"/>
 <g id="boy" stroke="#211e36" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g id="foot1"><path fill="#354262" d="M131 236h54l-12 82h-43z"/><path fill="#fffcdf" d="M171 309q-21 4-31-3-32 8-28 27h61z"/><path d="M115 325h54m-33-14 7 6"/></g>
@@ -47,27 +69,27 @@ section{gap:1.6vh}section h2{font-size:min(9vw,5vh);font-weight:400}strong{font:
 <g id="rest"><path fill="#62c0b9" d="M235 195l12 35 25-5-7-28"/><circle cx="257" cy="232" r="14" fill="#ffbd88"/></g>
 <g id="rose"><path stroke="#669b59" stroke-width="6" d="M248 259l41-131"/><path fill="#71bf76" d="M267 199q2-28 38-27-5 25-38 27zm4-14q-31-13-22-39 28 11 22 39z"/>
 <path fill="#ffd257" d="M288 151q-32-13-26-43l11 2q7-25 27-12 21-1 19 22l8 4q-9 31-39 27z"/><path stroke="#cf7719" stroke-width="4" fill="none" d="M270 111q26 3 31 27m-6-11q9-12 23-9m-39-7q13-13 24 1l-10 4"/><circle cx="257" cy="232" r="11" fill="#ffbd88" stroke="none"/></g></g></svg>
-<article aria-live="polite"><h1>Hii… 👋</h1><p id="line">2026 khatam hone se pehle ek chhoti si baat kehni thi.</p></article>
-<nav><button id="next">Aage →</button><button id="yes" hidden>Yes</button><button id="no" hidden>No</button></nav><p class="promise" hidden>Mujhe apna promise yaad hai. Main tumhe bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p>
+<article aria-live="polite"><h1>Hii… 👋</h1><p id="line">Socha tha ek simple sa “Happy New Year” likhunga. Phir laga, usse pehle ek baat kehni reh gayi hai.</p></article>
+<nav><button id="next">Aage →</button><button id="yes" hidden>Yes</button><button id="no" hidden>No</button></nav><p class="promise" hidden>Aur haan, mujhe apna promise yaad hai. Bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p>
 <noscript>Happy New Year 2027! ✨ Please open in Safari to play.</noscript></main>
-<section hidden><h2>Wish you a Happy New Year</h2><strong>2027</strong><figure><img alt="New Year portrait" src="portrait.webp"></figure><p>Wishing you good surprises, big laughs<br>and lots of little reasons to smile.</p><p class="promise">Mujhe apna promise yaad hai. Main tumhe bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p><button id="again">↻　Replay fireworks</button></section><canvas id="fx"></canvas>
+<section hidden><h2>Happy New Year</h2><strong>2027</strong><figure><img alt="New Year portrait" src="portrait.webp"></figure><p>I hope 2027 gives you plenty of days<br>that make you say, “Aaj maza aa gaya!”</p><p class="promise">Aur haan, mujhe apna promise yaad hai. Bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p><button id="again">↻　Replay fireworks</button></section><canvas id="fx"></canvas>
 <script>
 const $=s=>document.querySelector(s),stage=$('main'),end=$('section'),pic=$('img'),next=$('#next'),yes=$('#yes'),no=$('#no'),fx=$('#fx'),stars=$('#stars'),rand=Math.random,tau=2*Math.PI,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const story=[
-['two','I know…','Maine tumhari nazron mein apni image kaafi kharab kar li hai. Aur tumhe hurt bhi kiya hai… 2–3 baar?'],
-['five','Nahi, nahi… 4–5 baar.','Meri counting bhi meri image jaisi hi nikli. 😅'],
-['sorry','Jokes apart…','Maine tumhe hurt kiya. Mujhe us baat ka sach mein afsos hai. I’m sorry.'],
-['sorry','Bas ek chhoti si wish…','2027 mein kabhi meri yaad aaye, toh umeed hai ki kuch achhi baatein bhi yaad aayengi.'],
-['gift','Maaf karogi?','Ye yellow rose tumhare liye. Agar mann ho toh le lena. 🌼']
+['two','Ek confession…','Tumhari nazron mein apni image kharab karne ke liye maine kaafi mehnat ki hai. Kitni baar? Do… teen?'],
+['five','Ek minute…','Chaar… paanch. 😅 Do–teen toh maine apni taraf se discount laga ke bola tha.'],
+['sorry','I’m sorry.','Mazaak apni jagah. Maine tumhe hurt kiya, aur wo meri galti thi. Mujhe uska dil se afsos hai.'],
+['sorry','Bas ek chhoti si wish…','Kabhi meri yaad aaye, toh umeed hai koi aisi baat bhi yaad aaye jis par hum dono hase the.'],
+['gift','Maaf karogi?','Ye peela gulaab tumhare liye hai. Tumhara jawaab jo bhi ho, meri taraf se sorry dil se hai.']
 ];
 let step=0,frame;
 function show([pose,title,copy]){
-stage.className=pose;$('h1').textContent=title;$('#line').textContent=copy;
+stage.className=pose;$('h1').textContent=title;$('#line').textContent=copy;document.body.classList.toggle('calm',['sorry','gift','jump'].includes(pose));$('#number').textContent=pose==='two'?'2–3?':'4–5!';document.querySelectorAll('#steps i').forEach((el,i)=>el.classList.toggle('lit',i<=step));
 if(!reduced)$('article').animate?.([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320});
 }
 next.onclick=()=>{if(step>=story.length)return;show(story[step++]);if(step===story.length){next.hidden=true;yes.hidden=no.hidden=false}};
-no.onclick=()=>{$('main .promise').hidden=false;yes.hidden=no.hidden=true;show(['bye','Bye bye! 👋','Koi baat nahi. Take care, aur Happy New Year 2027!']);$('#label').textContent='01 JANUARY　✦　2027'};
-yes.onclick=()=>{yes.hidden=no.hidden=true;show(['jump','Thank you!','Aur ab, ek chhota sa surprise…']);setTimeout(()=>{stage.hidden=true;end.hidden=false;scrollTo(0,0);if(pic.naturalWidth)celebrate();else pic.onload=celebrate},reduced?0:880)};
+no.onclick=()=>{$('main .promise').hidden=false;yes.hidden=no.hidden=true;show(['bye','Bye, take care 👋','I respect that. Happy New Year 2027!']);$('#label').textContent='01 JANUARY　✦　2027'};
+yes.onclick=()=>{yes.hidden=no.hidden=true;show(['jump','Thank you!','Ab woh simple si wish… thodi si extra lights ke saath!']);setTimeout(()=>{stage.hidden=true;end.hidden=false;scrollTo(0,0);if(pic.naturalWidth)celebrate();else pic.onload=celebrate},reduced?0:1950)};
 function size(c){
 const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;
 const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return g
@@ -88,13 +110,14 @@ let start=performance.now(),clamp=x=>Math.min(1,Math.max(0,x));
 function render(now){
 let t=(now-start)/1000,fade=clamp((t-2.7)/.8);g.clearRect(0,0,W,H);pic.style.opacity=fade;
 if(fade<1){g.globalAlpha=1-fade;for(const [x,y,k,r,a,col] of dots){
-let u=(1-clamp((t-a*.75)/2.05))**2,R=r*u,s=box.width/n*(1.12-u*.62);g.fillStyle=u>.12?(a>.5?'#ffde98':'#ffaccb'):col;g.fillRect(x+R*Math.cos(k+u*2),y+R*Math.sin(k+u*2),s,s)
+let u=(1-clamp((t-a*.75)/2.05))**2,R=r*u,s=box.width/n*(1.12-u*.62);g.fillStyle=u>.12?(a>.5?'#ffde98':'#ffaccb'):col;g.fillRect(x+R*Math.cos(k+u*3.6),y+R*Math.sin(k+u*3.6),s,s)
 }}
 for(let i=0;i<12;i++){
 let z=t-1.35-i*.56;if(z<0||z>1.6)continue;
-let X=(i%2?.89:.11)*W,Y=H*[.36,.62,.21,.42,.72][i%5];
+let X=box.left+box.width*(i%2?1:0)+(i%2?1:-1)*Math.min(85,box.left*.6),Y=box.top+box.height*[.26,.66,.12,.42,.83][i%5];
 g.strokeStyle=['#ffd784','#a6eaff','#ffafd9'][i%3];g.globalAlpha=(1-z/1.6)**1.6;g.lineWidth=1.8;g.beginPath();
-for(let j=0;j<66;j++){let A=tau*j/66,R=Math.min(155,W*.26)*(1-Math.exp(-3*z))*(.53+j%6*.095),dx=R*Math.cos(A),dy=R*Math.sin(A);g.moveTo(X+.86*dx,Y+.86*dy+z*z*27);g.lineTo(X+dx,Y+dy+z*z*27)}g.stroke()
+for(let j=0;j<66;j++){let A=tau*j/66,R=Math.min(145,W*.23)*(1-Math.exp(-3*z))*(.53+j%6*.095),dx=R*Math.cos(A),dy=R*Math.sin(A);g.moveTo(X+.86*dx,Y+.86*dy+z*z*27);g.lineTo(X+dx,Y+dy+z*z*27)}g.shadowColor=g.strokeStyle;g.shadowBlur=5;g.stroke();g.shadowBlur=0;
+g.fillStyle=g.strokeStyle;for(let j=0;j<30;j++){const a=j*tau/30,r=Math.min(140,W*.22)*(1-Math.exp(-2*z))*(.58+(j%5)*.12);g.globalAlpha=(1-z/1.6)*(.6+.4*Math.cos(j+t*13));g.fillRect(X+Math.cos(a)*r,Y+Math.sin(a)*r+32*z*z,2,2)}
 }
 if(t<9.3)frame=requestAnimationFrame(render);else g.clearRect(0,0,W,H)
 }
