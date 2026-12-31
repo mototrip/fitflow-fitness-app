@@ -5,24 +5,25 @@ main{max-width:420px;width:100%;text-align:center}small{color:#ffda99;letter-spa
 button{cursor:pointer;color:#21192c;background:#ffd285;border:0;border-radius:16px;font:650 16px system-ui;padding:16px;width:100%;touch-action:manipulation}button:active{transform:scale(.98)}section{margin-top:20px;padding:18px;border-radius:20px;border:1px solid #ffffff26;background:#ffffff0a}textarea{width:100%;border:0;border-radius:10px;padding:12px;resize:none;font:16px/1.4 monospace;color:#f8eaff;background:#080b2099;overflow-wrap:anywhere;margin:10px 0}div{display:flex;gap:10px}div button{background:#ece5ff;color:#25203c;padding:13px 3px}output{font-size:14px;color:#aeebcf}footer{font-size:13px;color:#c2bed6;margin-top:20px}svg{display:block;margin:0 auto 16px;width:105px}
 </style><main>
 <svg viewBox="0 0 120 95" aria-hidden="true"><g stroke="#ffdb92" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M21 44 60 14 99 44V87H21Z" fill="#373050"/><path d="M34 54V26H86V54L60 72Z" fill="#ffeed1"/><path d="M21 44 60 72 99 44M21 87 51 65M99 87 69 65"/><path d="M15 14v16M7 22h16M103 4v22M92 15h22"/></g><text x="60" y="51" text-anchor="middle" fill="#412641" font-family="Georgia" font-size="18">2027</text></svg>
-<small>NEW YEAR　✦　2027</small><h1>Make a card link</h1>
+<small>NEW YEAR　✦　2027</small><h1>New Year wish</h1>
 <p>Har naye link ke liye har browser mein 4 opens milenge.</p>
 <button id="make">Generate Link</button>
-<section hidden><output aria-live="polite"></output><textarea readonly rows="4" aria-label="Card link" spellcheck="false"></textarea><div><button id="copy">Copy Link</button><button id="share">Share</button></div></section>
+<section hidden><output aria-live="polite"></output><textarea readonly rows="7" aria-label="WhatsApp message and card link" spellcheck="false"></textarea><button id="both">Copy Message + Link</button><div style="margin-top:10px"><button id="copy">Copy Link</button><button id="share">Share</button></div></section>
 <footer>Copy ya share karne se count nahi badhega. Card kholne ya refresh karne par 1 open count hoga.<br><br>Limit browser data par depend karti hai. Data clear karne par count reset hoga. Card aur photo public hain.</footer>
 </main><script>
 const find=s=>document.querySelector(s),field=find('textarea'),statusLine=find('output'),make=find('#make'),share=find('#share');
 function newLink(){
- const id=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
- return new URL('../?card='+id,location.href).href;
+ const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"[v%64]).join('');
+ return new URL('../?w='+id,location.href).href;
 }
-async function copyLink(){
- const link=field.value;
- try{await navigator.clipboard.writeText(link);if(link===field.value)statusLine.textContent='Link copied ✓  WhatsApp mein paste karein.'}
- catch{if(link!==field.value)return;field.focus();field.select();field.setSelectionRange(0,link.length);statusLine.textContent='Link ready hai. Long press karke Copy karein.'}
+let link='';
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);statusLine.textContent='Copied ✓  WhatsApp mein paste karein.'}
+ catch{field.focus();field.setSelectionRange(field.value.length-text.length,field.value.length);statusLine.textContent='Long press karke Copy karein.'}
 }
-make.onclick=()=>{field.value=newLink();find('section').hidden=false;make.textContent='Generate New Link';statusLine.textContent='Link ready hai.';copyLink()};
-find('#copy').onclick=copyLink;
+make.onclick=()=>{link=newLink();field.value='Socha tha bas “Happy New Year” likhunga… phir thodi coding ho gayi. 😂\n\n✨ Happy New Year 2027\n'+link;find('section').hidden=false;make.textContent='Generate New Link';statusLine.textContent='Message ready hai.';copy(field.value)};
+find('#copy').onclick=()=>copy(link);
+find('#both').onclick=()=>copy(field.value);
 if(!navigator.share)share.hidden=true;
-share.onclick=async()=>{try{await navigator.share({url:field.value})}catch(e){if(e.name!=='AbortError')statusLine.textContent='Copy Link se link share karein.'}};
+share.onclick=async()=>{try{await navigator.share({text:field.value})}catch(e){if(e.name!=='AbortError')statusLine.textContent='Copy Message + Link se share karein.'}};
 </script></html>
