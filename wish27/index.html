@@ -14,7 +14,7 @@ h1,h2,p{margin:0}h1,h2{font:italic 600 clamp(26px,4vh,36px)/1.15 Georgia,serif}p
 @keyframes enter{from{transform:translateX(-380px)}}@keyframes walk{to{transform:rotate(14deg)}}@keyframes nod{50%{transform:translateY(4px) rotate(-3deg)}}@keyframes blink{46%,51%{transform:scaleY(1)}49%{transform:scaleY(.05)}}@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(17deg)}}@keyframes jump{50%{transform:translateY(-40px)}}@keyframes offer{from{transform:rotate(75deg) scale(.2)}}
 section{gap:1.6vh}section h2{font-size:min(9vw,5vh);font-weight:400}strong{font:normal min(19vw,10vh)/.95 Georgia;color:#ffd58d}figure{position:relative;margin:0;height:min(49vh,102vw);aspect-ratio:.69}img{width:100%;height:100%;object-fit:cover;object-position:55% center;border-radius:48% 48% 18px 18px;box-shadow:0 0 0 3px #ffd995,0 0 0 9px #ffdc9822,0 0 50px #f5997544}#fx{z-index:3}section p{margin:0;font-family:Georgia;font-size:clamp(16px,2.5vh,21px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
+.promise{max-width:39ch;color:#eee5ff;font:14px/1.45 system-ui;margin:0 auto;padding:0 5px}section{gap:1.1vh}figure{height:min(43vh,96vw)}#again{padding:8px 20px}.bye svg{height:34svh}.bye nav{display:none}</style>
 <canvas id="stars"></canvas>
 <main class="wave"><small id="label">31 DECEMBER　✦　2026</small>
 <svg viewBox="0 0 360 350" aria-hidden="true">
@@ -48,9 +48,9 @@ section{gap:1.6vh}section h2{font-size:min(9vw,5vh);font-weight:400}strong{font:
 <g id="rose"><path stroke="#669b59" stroke-width="6" d="M248 259l41-131"/><path fill="#71bf76" d="M267 199q2-28 38-27-5 25-38 27zm4-14q-31-13-22-39 28 11 22 39z"/>
 <path fill="#ffd257" d="M288 151q-32-13-26-43l11 2q7-25 27-12 21-1 19 22l8 4q-9 31-39 27z"/><path stroke="#cf7719" stroke-width="4" fill="none" d="M270 111q26 3 31 27m-6-11q9-12 23-9m-39-7q13-13 24 1l-10 4"/><circle cx="257" cy="232" r="11" fill="#ffbd88" stroke="none"/></g></g></svg>
 <article aria-live="polite"><h1>Hii… 👋</h1><p id="line">2026 khatam hone se pehle ek chhoti si baat kehni thi.</p></article>
-<nav><button id="next">Aage →</button><button id="yes" hidden>Yes</button><button id="no" hidden>No</button></nav>
+<nav><button id="next">Aage →</button><button id="yes" hidden>Yes</button><button id="no" hidden>No</button></nav><p class="promise" hidden>Mujhe apna promise yaad hai. Main tumhe bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p>
 <noscript>Happy New Year 2027! ✨ Please open in Safari to play.</noscript></main>
-<section hidden><h2>Wish you a Happy New Year</h2><strong>2027</strong><figure><img alt="New Year portrait" src="portrait.webp"></figure><p>Wishing you good surprises, big laughs<br>and lots of little reasons to smile.</p><button id="again">↻　Replay fireworks</button></section><canvas id="fx"></canvas>
+<section hidden><h2>Wish you a Happy New Year</h2><strong>2027</strong><figure><img alt="New Year portrait" src="portrait.webp"></figure><p>Wishing you good surprises, big laughs<br>and lots of little reasons to smile.</p><p class="promise">Mujhe apna promise yaad hai. Main tumhe bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p><button id="again">↻　Replay fireworks</button></section><canvas id="fx"></canvas>
 <script>
 const $=s=>document.querySelector(s),stage=$('main'),end=$('section'),pic=$('img'),next=$('#next'),yes=$('#yes'),no=$('#no'),fx=$('#fx'),stars=$('#stars'),rand=Math.random,tau=2*Math.PI,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const story=[
@@ -66,7 +66,7 @@ stage.className=pose;$('h1').textContent=title;$('#line').textContent=copy;
 if(!reduced)$('article').animate?.([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320});
 }
 next.onclick=()=>{if(step>=story.length)return;show(story[step++]);if(step===story.length){next.hidden=true;yes.hidden=no.hidden=false}};
-no.onclick=()=>{yes.hidden=no.hidden=true;show(['bye','Bye bye! 👋','Koi baat nahi. Take care, aur Happy New Year 2027!']);$('#label').textContent='01 JANUARY　✦　2027'};
+no.onclick=()=>{$('main .promise').hidden=false;yes.hidden=no.hidden=true;show(['bye','Bye bye! 👋','Koi baat nahi. Take care, aur Happy New Year 2027!']);$('#label').textContent='01 JANUARY　✦　2027'};
 yes.onclick=()=>{yes.hidden=no.hidden=true;show(['jump','Thank you!','Aur ab, ek chhota sa surprise…']);setTimeout(()=>{stage.hidden=true;end.hidden=false;scrollTo(0,0);if(pic.naturalWidth)celebrate();else pic.onload=celebrate},reduced?0:880)};
 function size(c){
 const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;
