@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#11132c"><title>New Year 2027 · Link Maker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#413452,#15172e 55%,#090d20);font:16px/1.5 system-ui;color:#fff6e6;padding:24px 18px}
+main{max-width:420px;width:100%;text-align:center}small{color:#ffda99;letter-spacing:.2em;font-weight:600;font-size:11px}h1{font:italic 38px/1.12 Georgia;margin:16px 0 12px;text-wrap:balance}p{margin:12px auto 22px;color:#ded9ee;text-wrap:balance}
+button{cursor:pointer;color:#21192c;background:#ffd285;border:0;border-radius:16px;font:650 16px system-ui;padding:16px;width:100%;touch-action:manipulation}button:active{transform:scale(.98)}section{margin-top:20px;padding:18px;border-radius:20px;border:1px solid #ffffff26;background:#ffffff0a}textarea{width:100%;border:0;border-radius:10px;padding:12px;resize:none;font:16px/1.4 monospace;color:#f8eaff;background:#080b2099;overflow-wrap:anywhere;margin:10px 0}div{display:flex;gap:10px}div button{background:#ece5ff;color:#25203c;padding:13px 3px}output{font-size:14px;color:#aeebcf}footer{font-size:13px;color:#c2bed6;margin-top:20px}svg{display:block;margin:0 auto 16px;width:105px}
+</style><main>
+<svg viewBox="0 0 120 95" aria-hidden="true"><g stroke="#ffdb92" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M21 44 60 14 99 44V87H21Z" fill="#373050"/><path d="M34 54V26H86V54L60 72Z" fill="#ffeed1"/><path d="M21 44 60 72 99 44M21 87 51 65M99 87 69 65"/><path d="M15 14v16M7 22h16M103 4v22M92 15h22"/></g><text x="60" y="51" text-anchor="middle" fill="#412641" font-family="Georgia" font-size="18">2027</text></svg>
+<small>NEW YEAR　✦　2027</small><h1>Doston ke liye 🎉</h1>
+<p>Har naye link ke liye har browser mein 4 opens milenge.</p>
+<button id="make">Generate Link</button>
+<section hidden><output aria-live="polite"></output><textarea readonly rows="7" aria-label="WhatsApp message and card link" spellcheck="false"></textarea><button id="both">Copy Message + Link</button><div style="margin-top:10px"><button id="copy">Copy Link</button><button id="share">Share</button></div></section>
+<footer>Copy ya share karne se count nahi badhega. Card kholne ya refresh karne par 1 open count hoga.<br><br>Limit browser data par depend karti hai. Data clear karne par count reset hoga. Ye card public hai.</footer>
+</main><script>
+const find=s=>document.querySelector(s),field=find('textarea'),statusLine=find('output'),make=find('#make'),share=find('#share');
+function newLink(){
+ const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"[v%64]).join('');
+ return new URL('../?w='+id,location.href).href;
+}
+let link='';
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);statusLine.textContent='Copied ✓  WhatsApp mein paste karein.'}
+ catch{field.focus();field.setSelectionRange(field.value.length-text.length,field.value.length);statusLine.textContent='Long press karke Copy karein.'}
+}
+make.onclick=()=>{link=newLink();field.value='Oye sun be… 2026 ka thoda hisaab baaki hai. 😂\n\n🎉 Happy New Year, mere bhai!\n'+link;find('section').hidden=false;make.textContent='Generate New Link';statusLine.textContent='Message ready hai.';copy(field.value)};
+find('#copy').onclick=()=>copy(link);
+find('#both').onclick=()=>copy(field.value);
+if(!navigator.share)share.hidden=true;
+share.onclick=async()=>{try{await navigator.share({text:field.value})}catch(e){if(e.name!=='AbortError')statusLine.textContent='Copy Message + Link se share karein.'}};
+</script></html>
