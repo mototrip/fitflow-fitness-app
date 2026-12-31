@@ -75,7 +75,8 @@ section p:not(.promise){font-size:clamp(16px,2.35svh,22px);text-wrap:balance}
 <section hidden><h2>Happy New Year</h2><strong>2027</strong><figure><img alt="New Year portrait" src="portrait.webp"></figure><p>I hope 2027 gives you plenty of days<br>that make you say, “Aaj maza aa gaya!”</p><p class="promise">Aur haan, mujhe apna promise yaad hai. Bina wajah call ya message nahi karunga. Iska reply dena bhi zaroori nahi hai.</p><button id="again">↻　Replay fireworks</button></section><canvas id="fx"></canvas>
 </template><script>
 function admit(storage){
- const key='wish27.opens.v1';
+ const id=new URLSearchParams(location.search).get('card');
+ const key='wish27.opens.v1'+(/^[0-9a-f]{24}$/.test(id||'')?'.'+id:'');
  const count=Number(storage.getItem(key)||0);
  if(!Number.isInteger(count)||count<0||count>=4)return false;
  storage.setItem(key,String(count+1));
